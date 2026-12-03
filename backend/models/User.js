@@ -22,3 +22,9 @@ userSchema.pre('save', async function () {
   if (!this.isModified('password')) return;
   this.password = await bcrypt.hash(this.password, 10);
 });
+
+userSchema.methods.isCorrectPassword = function (plainPassword) {
+  return bcrypt.compare(plainPassword, this.password);
+};
+
+export default mongoose.model('User', userSchema);
