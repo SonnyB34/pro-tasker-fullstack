@@ -25,7 +25,7 @@ export const protect = async (req, res, next) => {
 };
 
 // is this your project
-export const loadedOwnedProject = async (req, res, next) => {
+export const loadOwnedProject = async (req, res, next) => {
   try {
     const project = await Project.findById(req.params.projectId);
     if (!project)
