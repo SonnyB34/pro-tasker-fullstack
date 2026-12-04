@@ -31,3 +31,23 @@ export const register = async (req, res, next) => {
     next(error);
   }
 };
+
+export const login = async (req, res, next) => {
+  try {
+    const { email, password } = req.body;
+    // .select('+password) means I DO want the hidden password this time
+    const user = await User.findOne({ email }).select('+password');
+
+    if (!user || !(await user.isCorrectPassword(password))) {
+      return res.status(400).json({ message: 'Incorrect email or password.' });
+    }
+
+    res.json({ token: signToken(user._id), user: formatUser(user) });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const getMe = (req, res) => {
+  res.json({ user: formatUser(req.user) });
+};
