@@ -49,7 +49,7 @@ export default function Register() {
       <input
         name="password"
         type="password"
-        placeholder="Password (6 or more characters)"
+        placeholder="Password (6+ characters)"
         minLength={6}
         value={form.password}
         onChange={handleChange}
