@@ -4,7 +4,7 @@ import Task from '../models/Task.js';
 // GET /api/projects: only My projects
 export const getProjects = async (req, res, next) => {
   try {
-    const projects = (await Project.find({ owner: req.user._id })).sort(
+    const projects = await Project.find({ owner: req.user._id }).sort(
       '-createdAt',
     );
     res.json(projects);

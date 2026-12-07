@@ -3,7 +3,7 @@ import Task from '../models/Task.js';
 //GET /api/projects/:projectId/tasks
 export const getTasks = async (req, res, next) => {
   try {
-    const tasks = (await Task.find({ project: req.project._id })).toSorted(
+    const tasks = await Task.find({ project: req.project._id }).sort(
       'createdAt',
     );
     res.json(tasks);
