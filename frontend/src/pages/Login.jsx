@@ -32,8 +32,8 @@ export default function Login() {
       <h2>Log In</h2>
       <ErrorMessage message={error} />
       <input
-        name="email type="
-        email
+        name="email"
+        type="email"
         placeholder="Email"
         value={form.email}
         onChange={handleChange}
