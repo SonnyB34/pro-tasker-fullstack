@@ -28,39 +28,41 @@ export default function Register() {
   };
 
   return (
-    <form className="card form" onSubmit={handleSubmit}>
-      <h2>Create Your Account</h2>
-      <ErrorMessage message={error} />
-      <input
-        name="name"
-        placeholder="Name"
-        value={form.name}
-        onChange={handleChange}
-        required
-      />
-      <input
-        name="email"
-        type="email"
-        placeholder="Email"
-        value={form.email}
-        onChange={handleChange}
-        required
-      />
-      <input
-        name="password"
-        type="password"
-        placeholder="Password (6+ characters)"
-        minLength={6}
-        value={form.password}
-        onChange={handleChange}
-        required
-      />
-      <button disabled={submitting}>
-        {submitting ? 'Creating...' : 'Register'}
-      </button>
-      <p>
-        Have an account? <Link to="/login">Log in</Link>
-      </p>
-    </form>
+    <div className="auth-page">
+      <form className="card form" onSubmit={handleSubmit}>
+        <h2>Create Your Account</h2>
+        <ErrorMessage message={error} />
+        <input
+          name="name"
+          placeholder="Name"
+          value={form.name}
+          onChange={handleChange}
+          required
+        />
+        <input
+          name="email"
+          type="email"
+          placeholder="Email"
+          value={form.email}
+          onChange={handleChange}
+          required
+        />
+        <input
+          name="password"
+          type="password"
+          placeholder="Password (6+ characters)"
+          minLength={6}
+          value={form.password}
+          onChange={handleChange}
+          required
+        />
+        <button disabled={submitting}>
+          {submitting ? 'Creating...' : 'Register'}
+        </button>
+        <p>
+          Have an account? <Link to="/login">Log in</Link>
+        </p>
+      </form>
+    </div>
   );
 }

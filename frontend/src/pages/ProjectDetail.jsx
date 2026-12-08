@@ -82,12 +82,17 @@ export default function ProjectDetail() {
 
   return (
     <div className="container">
-      <Link to="/">← Back to dashboard</Link>
-      <h1>{project.name}</h1>
-      <p>{project.description}</p>
+      <Link to="/" className="back-link">
+        ← Back to dashboard
+      </Link>
+      <div className="project-header">
+        <h1>{project.name}</h1>
+        <p>{project.description}</p>
+      </div>
+
       <ErrorMessage message={error} />
 
-      <form className="card form" onSubmit={handleAddTask}>
+      <form className="card form task-form" onSubmit={handleAddTask}>
         <input
           placeholder="Task title"
           value={form.title}
@@ -109,7 +114,7 @@ export default function ProjectDetail() {
         <button>Add task</button>
       </form>
 
-      <div className="grid">
+      <div className="grid task-board">
         {STATUSES.map((status) => (
           <div key={status}>
             <h3>{status}</h3>

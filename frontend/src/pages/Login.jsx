@@ -28,31 +28,33 @@ export default function Login() {
   };
 
   return (
-    <form className="card form" onSubmit={handleSubmit}>
-      <h2>Log In</h2>
-      <ErrorMessage message={error} />
-      <input
-        name="email"
-        type="email"
-        placeholder="Email"
-        value={form.email}
-        onChange={handleChange}
-        required
-      />
-      <input
-        name="password"
-        type="password"
-        placeholder="Password"
-        value={form.password}
-        onChange={handleChange}
-        required
-      />
-      <button disabled={submitting}>
-        {submitting ? 'Loggin in...' : 'Log in'}
-      </button>
-      <p>
-        No account? <Link to="/register">Register</Link>
-      </p>
-    </form>
+    <div className="auth-page">
+      <form className="card form" onSubmit={handleSubmit}>
+        <h2>Log In</h2>
+        <ErrorMessage message={error} />
+        <input
+          name="email"
+          type="email"
+          placeholder="Email"
+          value={form.email}
+          onChange={handleChange}
+          required
+        />
+        <input
+          name="password"
+          type="password"
+          placeholder="Password"
+          value={form.password}
+          onChange={handleChange}
+          required
+        />
+        <button disabled={submitting}>
+          {submitting ? 'Loggin in...' : 'Log in'}
+        </button>
+        <p>
+          No account? <Link to="/register">Register</Link>
+        </p>
+      </form>
+    </div>
   );
 }
