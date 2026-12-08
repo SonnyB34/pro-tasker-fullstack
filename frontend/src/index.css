@@ -169,3 +169,36 @@ button.danger.hover {
   margin-top: 0;
   padding: 0.35rem 0.8rem;
 }
+
+.navbar button:hover {
+  background: var(--red);
+  border-color: var(--red);
+}
+
+/* Error message */
+.error {
+  background: #fbe3e4;
+  color: var(--red-dark);
+  padding: 0.7rem 0.9rem;
+  border-left: 4px solid var(--red);
+  border-radius: 8px;
+}
+
+/* Phones get 1 column wider screens get more */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 600px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
