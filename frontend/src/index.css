@@ -131,3 +131,41 @@ textarea:focus {
   outline: 2px solid var(--blue);
   border-color: var(--blue);
 }
+
+/* Buttons */
+button {
+  padding: 0.65rem 1rem;
+  font-size: 1.1em;
+  font-weight: 600;
+  background: var(--blue);
+  color: var(--white);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 0.25rem;
+}
+
+button:hover {
+  background: var(--blue-dark);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* Delete Button */
+button.danger {
+  background: var(--red);
+}
+
+button.danger.hover {
+  background: var(--red-dark);
+}
+
+.navbar button {
+  background: transparent;
+  border: 2px solid var(--white);
+  margin-top: 0;
+  padding: 0.35rem 0.8rem;
+}
