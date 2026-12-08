@@ -1,0 +1,27 @@
+:root {
+  --navy: #1b2651;
+  --red: #cd2028;
+  --white: #ffffff;
+  --cream: #edeae1;
+  --blue: #166c96;
+
+  /* hover colors */
+  --navy-dark: #121a38;
+  --red-dark: #a8191f;
+  --blue-dark: #0f5272;
+
+  --radius: 8px;
+  --shadow: 0 1px 4px rgba(27, 38, 81, 0.18);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: sans-serif;
+  background: var(--cream);
+  color: var(--navy);
+  line-height: 1.5;
+}
