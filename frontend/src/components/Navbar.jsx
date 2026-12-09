@@ -17,7 +17,7 @@ export default function Navbar() {
       </Link>
       {user ? (
         <div>
-          <span>Hello, {user.name}</span>
+          <span className="username">Hello, {user.name}</span>
           <button onClick={handleLogout}>Log out</button>
         </div>
       ) : (

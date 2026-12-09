@@ -20,17 +20,28 @@
 
 body {
   margin: 0;
-  font-family: sans-serif;
+  font-family: 'Rubik Moonrocks', sans-serif;
   background: var(--cream);
   color: var(--navy);
   line-height: 1.5;
 }
 
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: url('./assets/background.svg') center / cover no-repeat;
+  filter: blur(3px);
+  transform: scale(1.05);
+  z-index: -1;
+}
+
 h1,
 h2,
 h3 {
-  color: var(--navy);
+  color: var(--cream);
   margin-top: 0;
+  font-weight: 200;
 }
 
 a {
@@ -48,8 +59,8 @@ a:hover {
   flex-wrap: wrap;
   gap: 0.5rem;
   padding: 0.75rem 1.25rem;
-  background: var(--navy);
-  color: var(--white);
+  background: var(--blue);
+  color: var(--cream);
   border-bottom: 4px solid var(--red);
 }
 
@@ -60,19 +71,24 @@ a:hover {
 }
 
 .navbar a {
-  color: var(--white);
+  color: var(--cream);
   text-decoration: none;
+  font-size: 1.2rem;
   font-weight: 500;
 }
 
 .navbar a:hover {
-  text-decoration: underline;
+  color: var(--red-dark);
 }
 
 .navbar .brand {
   font-size: 2.2rem;
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: 0.5px;
+}
+
+.navbar .username {
+  font-size: 1.2rem;
 }
 
 /* Layout */
@@ -96,19 +112,38 @@ a:hover {
   border-top: 3px solid var(--blue);
 }
 
+.card h2 {
+  color: var(--navy);
+}
+
 .card h3 {
-  font-size: 1.8rem;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  font-weight: 800;
+  font-size: 2rem;
   margin-bottom: 0.25rem;
+  color: var(--blue-dark);
+}
+
+.card p {
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  font-size: 1.2rem;
 }
 
 .card a {
   text-decoration: none;
-  font-size: 1.4rem;
-  font-weight: 600;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--cream);
 }
 
-.card a + button {
+.card .danger {
   margin-left: 0.75rem;
+}
+
+.card strong {
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  font-size: 1.2rem;
 }
 
 /* Forms */
@@ -131,12 +166,14 @@ a:hover {
   align-items: center;
   min-height: calc(100vh - 80px); /*full screen height minus navbar */
   padding: 1rem;
+  /*background: url('./assets/background.svg') center / cover no-repeat;*/
 }
 
 .auth-page .form {
   width: 100%;
   max-width: 500px;
   margin: 0;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 00.35);
 }
 
 input,
@@ -232,9 +269,9 @@ button.danger:hover {
 .back-link {
   display: inline-block;
   margin-bottom: 1rem;
-  font-weight: 600;
+  font-weight: 100;
   text-decoration: none;
-  color: var(--blue);
+  color: var(--white);
 }
 
 .back-link:hover {
@@ -243,7 +280,7 @@ button.danger:hover {
 
 .project-header {
   background: var(--navy);
-  color: var(--white);
+  color: var(--cream);
   padding: 1.25rem 1.5rem;
   border-radius: var(--radius);
   border-left: 6px solild var(--red);
@@ -252,12 +289,16 @@ button.danger:hover {
 }
 
 .project-header h1 {
-  color: var(--white);
+  color: var(--cream);
   margin: 0 0 0.25rem;
-  font-size: 2rem;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  font-size: 2.5rem;
+  font-weight: 800;
 }
 
 .project-header p {
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  font-size: 1.1rem;
   margin: 0;
   color: var(--cream);
 }
@@ -266,11 +307,6 @@ button.danger:hover {
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
-}
-
-.task-form h2 {
-  font-size: 1.1rem;
-  margin: 0;
 }
 
 @media (min-width: 800px) {
@@ -312,19 +348,24 @@ button.danger:hover {
   margin: 0 0 0.75rem;
   padding: 0.5rem 0.75rem;
   border-radius: 6px;
-  font-size: 1.2rem;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 800;
   color: var(--white);
 }
 
 .task-board > div:nth-child(1) > h3 {
+  text-align: center;
   background: var(--red);
 }
 
-.task-board > div:nth-child(2) {
+.task-board > div:nth-child(2) > h3 {
+  text-align: center;
   background: var(--blue);
 }
 
-.task-board > div:nth-child(3) {
+.task-board > div:nth-child(3) > h3 {
+  text-align: center;
   background: var(--navy);
 }
 

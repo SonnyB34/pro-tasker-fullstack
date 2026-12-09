@@ -76,7 +76,9 @@ export default function Dashboard() {
           <div className="card" key={p._id}>
             <h3>{p.name}</h3>
             <p>{p.description}</p>
-            <Link to={`/projects/${p._id}`}>Open</Link>
+            <button>
+              <Link to={`/projects/${p._id}`}>Open</Link>
+            </button>
             <button className="danger" onClick={() => handleDelete(p._id)}>
               Delete
             </button>
