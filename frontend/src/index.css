@@ -176,10 +176,6 @@ a:hover {
   box-shadow: 0 8px 30px rgba(0, 0, 0, 00.35);
 }
 
-.auth-page a {
-  color: var(--navy);
-}
-
 input,
 select,
 textarea {
