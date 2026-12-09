@@ -97,7 +97,14 @@ a:hover {
 }
 
 .card h3 {
+  font-size: 1.8rem;
   margin-bottom: 0.25rem;
+}
+
+.card a {
+  text-decoration: none;
+  font-size: 1.4rem;
+  font-weight: 600;
 }
 
 .card a + button {
@@ -299,4 +306,46 @@ button.danger.hover {
   border-radius: var(--radius);
   padding: 0.75rem;
   min-height: 140px;
+}
+
+.task-board > div > h3 {
+  margin: 0 0 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  font-size: 1.2rem;
+  color: var(--white);
+}
+
+.task-board > div:nth-child(1) > h3 {
+  background: var(--red);
+}
+
+.task-board > div:nth-child(2) {
+  background: var(--blue);
+}
+
+.task-board > div:nth-child(3) {
+  background: var(--navy);
+}
+
+.task-board .card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  border-top: none;
+  border-left: 5px solid var(--blue);
+  margin-bottom: 0.75rem;
+}
+
+.task-board > div:nth-child(1) .card {
+  border-left-color: var(--red);
+}
+
+.task-board > div:nth-child(2) .card {
+  border-left-color: var(--navy);
+}
+
+.task-board > div:nth-child(3) .card {
+  border-left-color: var(--blue);
 }
